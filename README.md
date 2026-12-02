@@ -36,8 +36,6 @@ Edit these in the sketch:
 - `BLYNK_AUTH_TOKEN`, `ssid`, `pass`
 - `tankHeight`: distance in cm from the sensor face to the tank bottom
 
-Never commit real credentials.
-
 ## How it works
 Every 5.5 seconds a `BlynkTimer` triggers a measurement. The sensor is pinged,
 the echo time is converted to distance, and the fill percentage is
