@@ -8,65 +8,43 @@
 char ssid[] = "YOUR_WIFI_NAME";
 char pass[] = "YOUR_WIFI_PASSWORD";
 
-const int trigpin = 2;
-const int ecopin = 4;
-const int buzzer = 5;
+const int trigPin = 15;
+const int echoPin = 17;
+const float tankHeight = 200.0;
 
 BlynkTimer timer;
 
-void sendDistance()
+void sendData()
 {
-    digitalWrite(trigpin, LOW);
-    delayMicroseconds(2);
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
 
-    digitalWrite(trigpin, HIGH);
-    delayMicroseconds(10);
+  unsigned long duration = pulseIn(echoPin, HIGH, 40000UL);
+  if (duration == 0) return;
 
-    digitalWrite(trigpin, LOW);
+  float distance = duration * 0.0343 / 2.0;
+  float percentage = constrain((tankHeight - distance) / tankHeight * 100.0, 0.0, 100.0);
 
-    long time = pulseIn(ecopin, HIGH, 80000);
-
-    if (time > 0)
-    {
-        long distance = time * 0.034 / 2;
-        Serial.print("Distance (cm): ");
-        Serial.println(distance);
-
-        Blynk.virtualWrite(V0, distance);
-
-        if (distance < 10)
-        {
-            digitalWrite(buzzer, HIGH);
-            Blynk.virtualWrite(V1, 1);
-        }
-        else
-        {
-            digitalWrite(buzzer, LOW);
-            Blynk.virtualWrite(V1, 0);
-        }
-    }
-    else
-    {
-        digitalWrite(buzzer, LOW);
-        Blynk.virtualWrite(V1, 0);
-    }
+  Serial.println(distance);
+  Blynk.virtualWrite(V0, distance);
+  Blynk.virtualWrite(V2, percentage);
 }
 
 void setup()
 {
-    Serial.begin(115200);
-
-    pinMode(buzzer, OUTPUT);
-    pinMode(trigpin, OUTPUT);
-    pinMode(ecopin, INPUT);
-
-    Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
-
-    timer.setInterval(1500L, sendDistance);
+  Serial.begin(115200);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  WiFi.setSleep(false);
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+  timer.setInterval(5500L, sendData);
 }
 
 void loop()
 {
-    Blynk.run();
-    timer.run();
+  Blynk.run();
+  timer.run();
 }
