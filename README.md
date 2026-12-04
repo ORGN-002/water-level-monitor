@@ -18,6 +18,14 @@ The hardware setup is very simple for the initial prototype, focused completely 
     <td align="center">ESP32 DevKit</td>
     <td align="center">Microcontroller</td>
   </tr>
+  <tr>
+    <td align="center">JSN-SR04T</td>
+    <td align="center">Ultrasonic distance sensor</td>
+  </tr>
+  <tr>
+    <td align="center">Breadboard</td>
+    <td align="center">Prototyping platform</td>
+  </tr>
 </table>
 
 ## Wiring
