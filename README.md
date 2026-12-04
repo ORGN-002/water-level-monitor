@@ -9,7 +9,7 @@ There are also issues with the current design in terms of measurement accuracy, 
 ## Hardware
 The hardware setup is very simple for the initial prototype, focused completely on efficiently fulfilling the basic functionalities without sacrificing too much accuracy.
 
-<table align="center">
+<table width="100%">
   <tr>
     <th align="center">Component</th>
     <th align="center">Description</th>
