@@ -9,23 +9,27 @@ There are also issues with the current design in terms of measurement accuracy, 
 ## Hardware
 The hardware setup is very simple for the initial prototype, focused completely on efficiently fulfilling the basic functionalities without sacrificing too much accuracy.
 
-<table width="100%">
-  <tr>
-    <th align="center">Component</th>
-    <th align="center">Description</th>
-  </tr>
-  <tr>
-    <td align="center">ESP32 DevKit</td>
-    <td align="center">Microcontroller</td>
-  </tr>
-  <tr>
-    <td align="center">JSN-SR04T</td>
-    <td align="center">Ultrasonic distance sensor</td>
-  </tr>
-  <tr>
-    <td align="center">Breadboard</td>
-    <td align="center">Prototyping platform</td>
-  </tr>
+<table style="width: 100%; margin-left: auto; margin-right: auto;">
+  <thead>
+    <tr>
+      <th style="text-align: center;">Component</th>
+      <th style="text-align: center;">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">ESP32 DevKit</td>
+      <td align="center">Microcontroller</td>
+    </tr>
+    <tr>
+      <td align="center">JSN-SR04T</td>
+      <td align="center">Ultrasonic distance sensor</td>
+    </tr>
+    <tr>
+      <td align="center">Breadboard</td>
+      <td align="center">Prototyping platform</td>
+    </tr>
+  </tbody>
 </table>
 
 ## Wiring
