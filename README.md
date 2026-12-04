@@ -1,14 +1,23 @@
 # Water Level Monitor
+An Internet of Things system that uses an ESP32 microcontroller with the JSN-SR04T ultrasound sensor to measure the distance between the transducer and the water surface and sends the distance and water tank filling percentage to Blynk - An Internet of Things Platform where the distance and tank filling percentage are displayed visually using radial gauges.
 
-An ESP32 measures the distance to the water surface with a JSN-SR04T
-waterproof ultrasonic sensor and sends the distance and tank fill percentage
-to Blynk over Wi-Fi.
+## Scope Limitations 
+The system currently relies on a portable charging station for power and is mounted on a small cardboard sheet. This makeshift design came in response to the need of delivering the prototype within a short period of time. 
+
+There are also issues with the current design in terms of measurement accuracy, protection, and wireless connectivity. Thankfully, though, there is plenty of room for improvement and iterating on the initial prototype with numerous ideas and future plans for reimagining.
 
 ## Hardware
-- ESP32 Dev Module
-- JSN-SR04T ultrasonic sensor
-- 1 kΩ and 2 kΩ resistors (voltage divider)
-- Breadboard and jumper wires
+The hardware setup is very simple for the initial prototype, focused completely on efficiently fulfilling the basic functionalities without sacrificing too much accuracy.
+
+<div align="center">
+| Component | Function |
+| :---: | :---: |
+| ESP32 DevKit | Microcontroller |
+| JSN-SR04T | Ultrasound Sensor |
+| Resistors | 2k and 1k ohm resistors for voltage dividing |
+| Breadboard | Solderless Platform |
+| Male and Female Jumper Wires | Solderless Connection |
+</div>
 
 ## Wiring
 | Sensor |              ESP32                |
