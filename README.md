@@ -9,15 +9,16 @@ There are also issues with the current design in terms of measurement accuracy, 
 ## Hardware
 The hardware setup is very simple for the initial prototype, focused completely on efficiently fulfilling the basic functionalities without sacrificing too much accuracy.
 
-<div align="center">
-| Component | Function |
-| :---: | :---: |
-| ESP32 DevKit | Microcontroller |
-| JSN-SR04T | Ultrasound Sensor |
-| Resistors | 2k and 1k ohm resistors for voltage dividing |
-| Breadboard | Solderless Platform |
-| Male and Female Jumper Wires | Solderless Connection |
-</div>
+<table align="center">
+  <tr>
+    <th align="center">Component</th>
+    <th align="center">Description</th>
+  </tr>
+  <tr>
+    <td align="center">ESP32 DevKit</td>
+    <td align="center">Microcontroller</td>
+  </tr>
+</table>
 
 ## Wiring
 | Sensor |              ESP32                |
